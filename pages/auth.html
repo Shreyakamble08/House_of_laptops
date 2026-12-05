@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Northbit</title>
+  <meta name="description" content="Sign in or create your Northbit account.">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101C3A'/%3E%3Cpath d='M8 10h16v10H8zM5 22h22v2H5z' fill='%2375A9F5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/auth.css">
+  <!-- This page deliberately loads no header, footer, layout.js or app.js -->
+  <script src="../assets/js/auth.js" defer></script>
+</head>
+
+<body data-page="auth">
+  <main class="nb-auth">
+    <section class="auth-container" aria-label="Northbit account">
+
+      <!-- Shared branding panel: never changes when switching forms -->
+      <div class="auth-branding">
+        <div class="auth-blob" aria-hidden="true"></div>
+        <div class="auth-circle one" aria-hidden="true"></div>
+        <div class="auth-circle two" aria-hidden="true"></div>
+        <div class="auth-copy">
+          <a class="auth-logo" href="../index.html"><span aria-hidden="true"></span>NORTHBIT</a>
+          <p class="auth-welcome">WELCOME</p>
+          <p class="auth-headline">LAPTOPS, CHOSEN WELL.</p>
+          <p class="auth-text">Find the right laptop for your work, creativity, studies and everyday needs.</p>
+          <p class="auth-text strong">Explore. Compare. Choose better.</p>
+        </div>
+      </div>
+      <div class="auth-circle corner" aria-hidden="true"></div>
+
+      <div class="auth-content">
+        <p id="authMessage" class="auth-message" role="status" hidden></p>
+
+        <!-- Login -->
+        <section id="loginPanel" class="auth-panel" aria-labelledby="loginTitle">
+          <h1 id="loginTitle" tabindex="-1">Sign in</h1>
+          <p class="auth-sub">Welcome back. Sign in to continue your Northbit experience.</p>
+          <form id="loginForm" novalidate>
+            <fieldset>
+              <div class="auth-field"><div class="auth-input"><i class="fa-solid fa-user" aria-hidden="true"></i>
+                  <label class="sr-only" for="identity">Email address</label>
+                  <input id="identity" name="identity" type="email" required autocomplete="username" placeholder="Email address"></div></div>
+              <div class="auth-field"><div class="auth-input"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+                  <label class="sr-only" for="loginPassword">Password</label>
+                  <input id="loginPassword" name="password" type="password" required autocomplete="current-password" placeholder="Password">
+                  <button type="button" data-eye aria-label="Show password">SHOW</button></div></div>
+              <div class="auth-row">
+                <label class="auth-check"><input type="checkbox" name="remember"> Remember me</label>
+                <button type="button" class="auth-link" id="forgotOpen">Forgot password?</button>
+              </div>
+              <button type="submit" class="auth-submit">Sign in</button>
+            </fieldset>
+          </form>
+          <p class="auth-switch">Don't have an account? <button type="button" class="auth-link" data-show="signup">Create account</button></p>
+        </section>
+
+        <!-- Signup -->
+        <section id="signupPanel" class="auth-panel" aria-labelledby="signupTitle" hidden>
+          <h1 id="signupTitle" tabindex="-1">Create account</h1>
+          <p class="auth-sub">Join Northbit and make your next laptop purchase easier.</p>
+          <form id="signupForm" novalidate>
+            <fieldset class="auth-grid" disabled>
+              <div class="auth-field wide"><div class="auth-input"><i class="fa-solid fa-user" aria-hidden="true"></i>
+                  <label class="sr-only" for="fullName">Full name</label>
+                  <input id="fullName" name="fullName" type="text" required autocomplete="name" placeholder="Full name"></div></div>
+              <div class="auth-field"><div class="auth-input"><i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                  <label class="sr-only" for="email">Email address</label>
+                  <input id="email" name="email" type="email" required autocomplete="email" placeholder="Email address"></div></div>
+              <div class="auth-field"><div class="auth-input"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                  <label class="sr-only" for="mobile">Mobile number</label>
+                  <input id="mobile" name="mobile" type="tel" required data-type="mobile" autocomplete="tel" placeholder="Mobile number"></div></div>
+              <div class="auth-field"><div class="auth-input"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+                  <label class="sr-only" for="password">Password, at least 8 characters</label>
+                  <input id="password" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Password (8+)">
+                  <button type="button" data-eye aria-label="Show password">SHOW</button></div></div>
+              <div class="auth-field"><div class="auth-input"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+                  <label class="sr-only" for="confirm">Confirm password</label>
+                  <input id="confirm" name="confirm" type="password" required data-match="password" autocomplete="new-password" placeholder="Confirm password">
+                  <button type="button" data-eye aria-label="Show password">SHOW</button></div></div>
+              <div class="auth-field wide">
+                <label class="auth-check"><input type="checkbox" name="terms" required>
+                  <span>I accept the <a class="auth-link" href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a> and <a class="auth-link" href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a></span></label>
+              </div>
+              <button type="submit" class="auth-submit wide">Create account</button>
+            </fieldset>
+          </form>
+          <p class="auth-switch">Already registered? <button type="button" class="auth-link" data-show="login">Sign in</button></p>
+        </section>
+
+        <!-- Already signed in -->
+        <section id="accountPanel" class="auth-panel" aria-labelledby="accountTitle" hidden>
+          <h1 id="accountTitle">You're signed in</h1>
+          <p class="auth-sub" id="who"></p>
+          <a class="auth-submit" href="../index.html">Continue shopping</a>
+          <a class="auth-outline" href="orders.html">My orders</a>
+          <button type="button" class="auth-outline" id="signOut">Sign out</button>
+        </section>
+
+        <p class="auth-demo">Demo sign-in stored only in this browser. Use a made-up password.</p>
+        <a class="auth-link auth-back" href="../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to store</a>
+      </div>
+    </section>
+
+    <dialog id="forgot" aria-labelledby="forgotTitle">
+      <h2 id="forgotTitle">Forgot password?</h2>
+      <p>Password reset needs a server that can send email. This demo cannot reset or recover passwords. You can create another account with a different email.</p>
+      <button type="button" class="auth-submit" id="forgotClose">Got it</button>
+    </dialog>
+  </main>
+</body>
+
+</html>

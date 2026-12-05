@@ -1,5 +1,29 @@
 /* Shared functions and page controllers. Demo only: all state lives in localStorage. */
 
+/* ---------- authentication (logic lives in auth.js, loaded here so no page needs editing) ---------- */
+const authReady = new Promise(resolve => {
+  if (window.Auth) return resolve();
+  const script = document.createElement('script');
+  script.src = url('assets/js/auth.js');
+  script.onload = script.onerror = resolve;
+  document.head.appendChild(script);
+});
+/* Fails closed: if auth.js is missing, protected actions do not run. */
+function signedIn() {
+  if (window.Auth) return Auth.requireLogin();
+  toast('Sign-in is not available. Check that assets/js/auth.js exists.');
+  return false;
+}
+const PROTECTED_PAGES = ['wishlist', 'checkout', 'orders', 'success'];
+
+/* Old login/signup links (header, footer, anywhere) open the single auth page. */
+document.addEventListener('click', e => {
+  const old = e.target.closest('a[href*="login.html"], a[href*="signup.html"]');
+  if (!old) return;
+  e.preventDefault();
+  location.href = url('pages/auth.html' + (old.getAttribute('href').includes('signup') ? '?mode=signup' : ''));
+});
+
 /* ---------- utilities ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -37,10 +61,11 @@ function updateCounts(bump) {
   };
   set('#cartCount', getCart().reduce((s, i) => s + i.qty, 0));
   set('#wishCount', getWish().length);
-  $('#accountLink')?.classList.toggle('signed', !!store.get('user', null));
+  $('#accountLink')?.classList.toggle('signed', !!window.Auth?.isLoggedIn());
 }
 
 function addToCart(id, qty = 1) {
+  if (!signedIn()) return false;
   const p = product(id);
   if (!p.stock) { toast('This laptop is out of stock.'); return false; }
   const cart = getCart();
@@ -55,6 +80,7 @@ function addToCart(id, qty = 1) {
 }
 
 function toggleWish(id) {
+  if (!signedIn()) return;
   let list = getWish();
   const had = list.includes(id);
   list = had ? list.filter(x => x !== id) : [...list, id];
@@ -653,7 +679,7 @@ pages.checkout = () => {
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!validate(form)) return;
+    if (!signedIn() || !validate(form)) return;
     const btn = $('#placeOrder'); btn.disabled = true; btn.textContent = 'Placing order…';
     const d = Object.fromEntries(new FormData(form));
     const order = {
@@ -746,60 +772,6 @@ pages.orders = () => {
   });
 };
 
-function passwordToggles() {
-  $$('[data-eye]').forEach(btn => btn.addEventListener('click', () => {
-    const input = btn.previousElementSibling;
-    const show = input.type === 'password';
-    input.type = show ? 'text' : 'password';
-    btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-    $('i', btn).className = `fa-regular ${show ? 'fa-eye-slash' : 'fa-eye'}`;
-  }));
-}
-
-/* Demo authentication: passwords are checked for format and then discarded, never stored. */
-pages.login = () => {
-  passwordToggles();
-  const form = $('#loginForm');
-  form.identity.value = store.get('remember', '');
-  form.remember.checked = !!form.identity.value;
-  const status = () => {
-    const u = store.get('user', null);
-    $('#signedIn').hidden = !u;
-    if (u) $('#who').textContent = u.name || u.email || u.mobile;
-  };
-  status();
-  $('#signOut').addEventListener('click', () => { store.set('user', null); status(); updateCounts(); toast('Signed out'); });
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!validate(form)) return;
-    const id = form.identity.value.trim();
-    store.set('remember', form.remember.checked ? id : '');
-    store.set('user', id.includes('@') ? { email: id } : { mobile: id });
-    form.password.value = '';
-    status(); updateCounts(); toast('Signed in (demo)');
-  });
-  const modal = $('#forgot');
-  $('#forgotOpen').addEventListener('click', () => modal.showModal());
-  $('#forgotClose').addEventListener('click', () => modal.close());
-  $('#forgotForm').addEventListener('submit', e => {
-    e.preventDefault();
-    if (!validate(e.target)) return;
-    modal.close(); e.target.reset(); toast('Demo only: no reset link was sent.');
-  });
-};
-
-pages.signup = () => {
-  passwordToggles();
-  const form = $('#signupForm');
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!validate(form)) return;
-    store.set('user', { name: form.fullName.value.trim(), email: form.email.value.trim(), mobile: form.mobile.value.trim() });
-    form.reset(); updateCounts(); toast('Account created (demo). You are signed in.');
-    setTimeout(() => location.href = url('index.html'), 1400);
-  });
-};
-
 pages.contact = () => $('#contactForm').addEventListener('submit', e => {
   e.preventDefault();
   if (validate(e.target)) { e.target.reset(); toast('Message checked (demo). Nothing was sent.'); }
@@ -813,4 +785,11 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('layout:ready', () => updateCounts());
 window.addEventListener('storage', () => updateCounts());
-document.addEventListener('DOMContentLoaded', () => { pages[document.body.dataset.page]?.(); reveal(); });
+document.addEventListener('DOMContentLoaded', async () => {
+  await authReady;
+  updateCounts();
+  const page = document.body.dataset.page;
+  if (PROTECTED_PAGES.includes(page) && !(window.Auth && Auth.requireLogin({ replace: true }))) return;
+  pages[page]?.();
+  reveal();
+});
