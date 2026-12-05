@@ -1,215 +1,144 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-root="../">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>All laptops | Northbit</title>
-    <meta
-      name="description"
-      content="Filter and compare laptops by brand, processor, RAM, graphics and price."
-    />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101C3A'/%3E%3Cpath d='M8 10h16v10H8zM5 22h22v2H5z' fill='%2375A9F5'/%3E%3C/svg%3E"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../assets/css/styles.css" />
-    <link rel="stylesheet" href="../assets/css/shop.css" />
-    <script src="../assets/js/data.js" defer></script>
-    <script src="../assets/js/layout.js" defer></script>
-    <script src="../assets/js/app.js" defer></script>
-    <!-- shop.js must load after app.js: it replaces pages.shop -->
-    <script src="../assets/js/shop.js" defer></script>
-  </head>
 
-  <body data-page="shop">
-    <div id="site-header"></div>
-    <main id="main" class="sx">
-      <div class="wrap">
-        <!-- 1. Breadcrumb -->
-        <nav class="sx-crumbs" aria-label="Breadcrumb">
-          <a data-href="index.html">Home</a
-          ><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-          <a data-href="pages/shop.html">Laptops</a
-          ><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-          <span id="crumb" aria-current="page">All Laptops</span>
-        </nav>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All laptops | Northbit</title>
+  <meta name="description" content="Filter and compare laptops by brand, processor, RAM, graphics and price.">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101C3A'/%3E%3Cpath d='M8 10h16v10H8zM5 22h22v2H5z' fill='%2375A9F5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/shop.css">
+  <script src="../assets/js/data.js" defer></script>
+  <script src="../assets/js/layout.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+  <!-- Order matters: app.js, then nb-shared.js, then shop.js (which replaces pages.shop) -->
+  <script src="../assets/js/nb-shared.js" defer></script>
+  <script src="../assets/js/shop.js" defer></script>
+</head>
 
-        <!-- 2. Hero banner -->
-        <section id="banner" class="sx-hero" aria-labelledby="bannerTitle">
-          <img
-            id="bannerImg"
-            src="../assets/images/banners/product-banner.jfif"
-            alt=""
-          />
-          <div class="sx-hero-text">
-            <p class="sx-eyebrow">THE NORTHBIT LAPTOP COLLECTION</p>
-            <h2 id="bannerTitle">Find the Right Laptop for Every Need.</h2>
-            <p id="bannerText">
-              Explore powerful gaming machines, professional business laptops
-              and everyday devices from leading brands.
-            </p>
-            <div class="sx-hero-actions">
-              <a class="btn btn-light" href="#listing">Explore Collection</a>
-              <span>Performance | Reliability | Value</span>
-            </div>
-          </div>
-        </section>
+<body data-page="shop">
+  <div id="site-header"></div>
+  <main id="main" class="sx">
+    <div class="wrap">
 
-        <!-- 3. Category navigation -->
-        <nav id="catNav" class="sx-cats" aria-label="Laptop categories"></nav>
+      <!-- 1. Breadcrumb -->
+      <nav class="sx-crumbs" aria-label="Breadcrumb">
+        <a data-href="index.html">Home</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <a data-href="pages/shop.html">Laptops</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <span id="crumb" aria-current="page">All Laptops</span>
+      </nav>
 
-        <!-- 4. Toolbar -->
-        <div id="listing" class="sx-toolbar">
-          <div class="sx-heading">
-            <h1 id="title">All Laptops</h1>
-            <p role="status"><b id="count"></b> <span id="range"></span></p>
-          </div>
-          <div class="sx-tools">
-            <button type="button" id="openFilters" class="sx-tool sx-mobile">
-              <i class="fa-solid fa-sliders"></i> Filter &amp; Sort
-              <em id="mobileBadge" hidden></em>
-            </button>
-            <label class="sx-sort"
-              ><span>Sort by</span>
-              <select id="sort">
-                <option value="relevance">Relevance</option>
-                <option value="popular">Popularity</option>
-                <option value="low">Price: Low to High</option>
-                <option value="high">Price: High to Low</option>
-                <option value="new">Newest Arrivals</option>
-                <option value="rating">Customer Rating</option>
-                <option value="discount">Discount: High to Low</option>
-              </select>
-            </label>
-            <div class="sx-view" role="group" aria-label="Layout">
-              <button type="button" data-view="grid" aria-label="Grid view">
-                <i class="fa-solid fa-grip"></i>
-              </button>
-              <button type="button" data-view="list" aria-label="List view">
-                <i class="fa-solid fa-list"></i>
-              </button>
-            </div>
+      <!-- 2. Hero banner -->
+      <section id="banner" class="sx-hero" aria-labelledby="bannerTitle">
+        <img id="bannerImg" src="../assets/images/banners/product.jfif" alt="">
+        <div class="sx-hero-text">
+          <p class="sx-eyebrow">THE NORTHBIT LAPTOP COLLECTION</p>
+          <h2 id="bannerTitle">Find the Right Laptop for Every Need.</h2>
+          <p id="bannerText">Explore powerful gaming machines, professional business laptops and everyday devices from leading brands.</p>
+          <div class="sx-hero-actions">
+            <a class="btn btn-light" href="#listing">Explore Collection</a>
+            <span>Performance | Reliability | Value</span>
           </div>
         </div>
+      </section>
 
-        <div class="sx-layout">
-          <!-- 5. Filters -->
-          <div id="backdrop" class="sx-backdrop"></div>
-          <aside id="filterPanel" class="sx-filters" aria-label="Filters">
-            <div class="sx-filter-head">
-              <h2>Filters <em id="filterCount" hidden></em></h2>
-              <button type="button" class="sx-text-btn" data-clear>
-                Clear all
-              </button>
-              <button
-                type="button"
-                class="sx-close sx-mobile"
-                id="closeFilters"
-                aria-label="Close filters"
-              >
-                <i class="fa-solid fa-xmark"></i>
-              </button>
-            </div>
-            <div class="sx-filter-body">
-              <label class="sx-drawer-sort sx-mobile"
-                >Sort by
-                <select id="sortMobile"></select
-              ></label>
-              <form id="filters"></form>
-            </div>
-            <div class="sx-filter-foot sx-mobile">
-              <button type="button" class="btn btn-ghost" data-clear>
-                Clear all
-              </button>
-              <button type="button" class="btn btn-primary" id="applyFilters">
-                Apply filters
-              </button>
-            </div>
-          </aside>
+      <!-- 3. Category navigation -->
+      <nav id="catNav" class="sx-cats" aria-label="Laptop categories"></nav>
 
-          <section class="min-w-0" aria-label="Results">
-            <!-- 6. Active filter chips -->
-            <div id="chips" class="sx-chips" hidden></div>
-            <!-- 7. Products -->
-            <div id="results" class="sx-grid"></div>
-            <div id="none" class="panel empty" hidden>
-              <i class="fa-solid fa-magnifying-glass"></i>
-              <h2 class="text-2xl font-bold mt-4">No laptops match</h2>
-              <p class="text-muted mt-2 mb-6">
-                Remove a filter or widen the price range.
-              </p>
-              <button type="button" class="btn btn-primary" data-clear>
-                Clear all filters
-              </button>
-            </div>
-            <!-- 9. Pagination -->
-            <nav id="pager" class="sx-pager" aria-label="Pagination"></nav>
-            <p class="sx-demo">
-              Ratings, review counts, offers, EMI, warranty and delivery details
-              are demonstration content, not verified seller or customer
-              information.
-            </p>
-          </section>
+      <!-- 4. Toolbar -->
+      <div id="listing" class="sx-toolbar">
+        <div class="sx-heading">
+          <h1 id="title">All Laptops</h1>
+          <p role="status"><b id="count"></b> <span id="range"></span></p>
         </div>
+        <div class="sx-tools">
+          <button type="button" id="openFilters" class="sx-tool sx-mobile"><i class="fa-solid fa-sliders"></i> Filter &amp; Sort <em id="mobileBadge" hidden></em></button>
+          <label class="sx-sort"><span>Sort by</span>
+            <select id="sort">
+              <option value="relevance">Relevance</option>
+              <option value="popular">Popularity</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+              <option value="new">Newest Arrivals</option>
+              <option value="rating">Customer Rating</option>
+              <option value="discount">Discount: High to Low</option>
+            </select>
+          </label>
+          <div class="sx-view" role="group" aria-label="Layout">
+            <button type="button" data-view="grid" aria-label="Grid view"><i class="fa-solid fa-grip"></i></button>
+            <button type="button" data-view="list" aria-label="List view"><i class="fa-solid fa-list"></i></button>
+          </div>
+        </div>
+      </div>
 
-        <!-- 10. Promotional banners -->
-        <section class="sx-promos" aria-label="Featured categories">
-          <a class="sx-promo" href="shop.html?category=gaming">
-            <img
-              src="https://i.pinimg.com/1200x/f1/bc/d0/f1bcd0d5721ec066ae0340d4547da23d.jpg"
-              alt=""
-              loading="lazy"
-            />
-            <span
-              ><small>Gaming laptops</small
-              ><strong>Power your next victory.</strong
-              ><em>Explore gaming laptops</em></span
-            >
-          </a>
-          <a class="sx-promo" href="shop.html?category=business">
-            <img
-              src="https://i.pinimg.com/1200x/fb/d7/90/fbd7900bb055dd65d12949022fca5617.jpg"
-              alt=""
-              loading="lazy"
-            />
-            <span
-              ><small>Work smarter</small
-              ><strong>Business laptops built for productivity.</strong
-              ><em>Explore business laptops</em></span
-            >
-          </a>
-        </section>
+      <div class="sx-layout">
+        <!-- 5. Filters -->
+        <div id="backdrop" class="sx-backdrop"></div>
+        <aside id="filterPanel" class="sx-filters" aria-label="Filters">
+          <div class="sx-filter-head">
+            <h2>Filters <em id="filterCount" hidden></em></h2>
+            <button type="button" class="sx-text-btn" data-clear>Clear all</button>
+            <button type="button" class="sx-close sx-mobile" id="closeFilters" aria-label="Close filters"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="sx-filter-body">
+            <label class="sx-drawer-sort sx-mobile">Sort by <select id="sortMobile"></select></label>
+            <form id="filters"></form>
+          </div>
+          <div class="sx-filter-foot sx-mobile">
+            <button type="button" class="btn btn-ghost" data-clear>Clear all</button>
+            <button type="button" class="btn btn-primary" id="applyFilters">Apply filters</button>
+          </div>
+        </aside>
 
-        <!-- 11. Popular brands -->
-        <section class="sx-brands" aria-labelledby="brandsTitle">
-          <h2 id="brandsTitle">Popular brands</h2>
-          <div id="brandShowcase"></div>
+        <section class="min-w-0" aria-label="Results">
+          <!-- 6. Active filter chips -->
+          <div id="chips" class="sx-chips" hidden></div>
+          <!-- 7. Products -->
+          <div id="results" class="sx-grid"></div>
+          <div id="none" class="panel empty" hidden><i class="fa-solid fa-magnifying-glass"></i>
+            <h2 class="text-2xl font-bold mt-4">No laptops match</h2>
+            <p class="text-muted mt-2 mb-6">Remove a filter or widen the price range.</p>
+            <button type="button" class="btn btn-primary" data-clear>Clear all filters</button>
+          </div>
+          <!-- 9. Pagination -->
+          <nav id="pager" class="sx-pager" aria-label="Pagination"></nav>
+          <p class="sx-demo">Ratings, review counts, offers, EMI, warranty and delivery details are demonstration content, not verified seller or customer information.</p>
         </section>
       </div>
 
-      <!-- 8. Compare -->
-      <div id="compareBar" class="sx-compare-bar" hidden></div>
-      <dialog
-        id="compareDialog"
-        class="sx-dialog wide"
-        aria-label="Compare laptops"
-      ></dialog>
-      <dialog
-        id="quickDialog"
-        class="sx-dialog"
-        aria-label="Quick view"
-      ></dialog>
-    </main>
-    <div id="site-footer"></div>
-  </body>
+      <!-- 10. Promotional banners -->
+      <section class="sx-promos" aria-label="Featured categories">
+        <a class="sx-promo" href="shop.html?category=gaming">
+          <img src="../assets/images/banners/hero-gaming.png" alt="" loading="lazy">
+          <span><small>Gaming laptops</small><strong>Power your next victory.</strong><em>Explore gaming laptops</em></span>
+        </a>
+        <a class="sx-promo" href="shop.html?category=business">
+          <img src="../assets/images/banners/hero-business.png" alt="" loading="lazy">
+          <span><small>Work smarter</small><strong>Business laptops built for productivity.</strong><em>Explore business laptops</em></span>
+        </a>
+      </section>
+
+      <!-- 11. Popular brands -->
+      <section class="sx-brands" aria-labelledby="brandsTitle">
+        <h2 id="brandsTitle">Popular brands</h2>
+        <div id="brandShowcase"></div>
+      </section>
+    </div>
+
+    <!-- 8. Compare -->
+    <div id="compareBar" class="sx-compare-bar" hidden></div>
+    <dialog id="compareDialog" class="sx-dialog wide" aria-label="Compare laptops"></dialog>
+    <dialog id="quickDialog" class="sx-dialog" aria-label="Quick view"></dialog>
+  </main>
+  <div id="site-footer"></div>
+</body>
+
 </html>

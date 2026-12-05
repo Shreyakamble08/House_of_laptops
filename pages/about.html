@@ -1,33 +1,909 @@
+
 <!DOCTYPE html>
 <html lang="en" data-root="../">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About us | Northbit</title>
-  <meta name="description" content="About Northbit, a laptop-only store.">
+
+  <title>About Northbit</title>
+  <meta name="description" content="Learn about Northbit, a laptop-focused shopping destination.">
+
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101C3A'/%3E%3Cpath d='M8 10h16v10H8zM5 22h22v2H5z' fill='%2375A9F5'/%3E%3C/svg%3E">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/styles.css">
+
   <script src="../assets/js/data.js" defer></script>
   <script src="../assets/js/layout.js" defer></script>
   <script src="../assets/js/app.js" defer></script>
-</head>
-<body data-page="about">
-  <div id="site-header"></div>
-  <main id="main">
 
-<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a data-href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">About Northbit</span></nav><h1 class="page-title">About Northbit</h1>
-<div class="grid lg:grid-cols-2 gap-8 mt-6 items-center"><div class="prose-p">
-<p>Northbit is a store for one thing: laptops. We bring models from many manufacturers together so you can compare them fairly, side by side.</p>
-<h2>Our background</h2><p>Add your business story here: when you started, where you operate, who runs the store and what customers come to you for.</p></div>
-<div class="stage p-6"><img src="../assets/images/banners/about.svg" alt="Business photo placeholder"></div></div>
-<div class="grid md:grid-cols-2 gap-4 mt-10"><div class="panel"><i class="fa-solid fa-bullseye text-2xl text-brand"></i><h3 class="font-bold text-lg mt-3">Our mission</h3><p class="text-muted mt-1">Make choosing a laptop clear, honest and unhurried.</p></div><div class="panel"><i class="fa-solid fa-eye text-2xl text-brand"></i><h3 class="font-bold text-lg mt-3">Our vision</h3><p class="text-muted mt-1">To be the first place people think of when it is time for a new laptop.</p></div></div>
-<h2 class="h-sec mt-14 mb-6">Why choose us</h2><div class="grid sm:grid-cols-3 gap-4"><div class="panel"><i class="fa-solid fa-scale-balanced text-2xl text-brand"></i><h3 class="font-bold text-lg mt-3">Fair comparison</h3><p class="text-muted mt-1">Consistent specifications and filters across every brand.</p></div><div class="panel"><i class="fa-solid fa-shield-halved text-2xl text-brand"></i><h3 class="font-bold text-lg mt-3">Genuine stock</h3><p class="text-muted mt-1">Products with applicable manufacturer warranty.</p></div><div class="panel"><i class="fa-solid fa-comments text-2xl text-brand"></i><h3 class="font-bold text-lg mt-3">Real help</h3><p class="text-muted mt-1">Advice based on your work and budget.</p></div></div>
-<h2 class="h-sec mt-14">Brand partnerships</h2><p class="sub">We list only partnerships that have been verified in writing. None are listed yet. Brand names on this site identify products and do not imply authorisation.</p></div>
+  <style>
+    /* =====================================
+       NORTHBIT - MINIMAL ABOUT PAGE
+    ===================================== */
+
+    .nb-about {
+      --nb-navy: #101c3a;
+      --nb-blue: #3478d4;
+      --nb-ink: #17243d;
+      --nb-muted: #71809a;
+      --nb-line: #e8edf5;
+      color: var(--nb-ink);
+      font-family: "Figtree", sans-serif;
+    }
+
+    .nb-about .container {
+      width: min(1160px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .nb-about .section {
+      padding-block: 68px;
+    }
+
+    .nb-about h1,
+    .nb-about h2,
+    .nb-about h3 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      color: var(--nb-navy);
+    }
+
+    .nb-about .eyebrow {
+      color: var(--nb-blue);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .nb-about .heading {
+      font-size: clamp(27px, 3.5vw, 39px);
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -.035em;
+    }
+
+    .nb-about .body-copy {
+      color: var(--nb-muted);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    /* Breadcrumb */
+
+    .nb-about .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 23px;
+      font-size: 12px;
+      color: #929db0;
+    }
+
+    .nb-about .breadcrumb a {
+      color: var(--nb-blue);
+      text-decoration: none;
+    }
+
+    /* Hero */
+
+    .nb-about .hero {
+      padding-top: 18px;
+      padding-bottom: 55px;
+    }
+
+    .nb-about .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 55px;
+      margin-top: 43px;
+    }
+
+    .nb-about .hero h1 {
+      max-width: 540px;
+      margin-top: 14px;
+      font-size: clamp(38px, 5vw, 57px);
+      line-height: 1.08;
+      font-weight: 600;
+      letter-spacing: -.055em;
+    }
+
+    .nb-about .hero h1 span {
+      color: var(--nb-blue);
+    }
+
+    .nb-about .hero-text {
+      max-width: 490px;
+      margin-top: 20px;
+    }
+
+    .nb-about .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 23px;
+      margin-top: 25px;
+    }
+
+    .nb-about .primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 18px;
+      border-radius: 7px;
+      background: var(--nb-navy);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .nb-about .primary-link:hover {
+      background: var(--nb-blue);
+    }
+
+    .nb-about .text-link {
+      color: var(--nb-blue);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nb-about .text-link:hover {
+      text-decoration: underline;
+    }
+
+    .nb-about .hero-image {
+  min-height: 460px;          /* was 330px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  border-radius: 12px;
+  background: #f2f6fc;
+}
+
+.nb-about .hero-image img {
+  display: block;
+  width: 100%;
+  max-width: 520px;           /* was 440px — gives the taller image room */
+  max-height: 420px;          /* was 290px */
+  object-fit: contain;
+}
+    /* Intro */
+
+    .nb-about .intro {
+      border-top: 1px solid var(--nb-line);
+      border-bottom: 1px solid var(--nb-line);
+      background: #fff;
+    }
+
+    .nb-about .intro-grid {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 75px;
+    }
+
+    .nb-about .intro-content {
+      max-width: 680px;
+    }
+
+    .nb-about .intro-content p + p {
+      margin-top: 14px;
+    }
+
+    /* Mission and vision */
+
+    .nb-about .purpose-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      margin-top: 35px;
+    }
+
+    .nb-about .purpose-item {
+      padding-top: 20px;
+      border-top: 2px solid var(--nb-line);
+    }
+
+    .nb-about .purpose-item i {
+      color: var(--nb-blue);
+      font-size: 18px;
+    }
+
+    .nb-about .purpose-item h3 {
+      margin-top: 16px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .nb-about .purpose-item p {
+      margin-top: 9px;
+      max-width: 450px;
+    }
+
+    /* Why Northbit */
+
+    .nb-about .why-section {
+      background: #f7f9fc;
+    }
+
+    .nb-about .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 32px;
+      margin-top: 32px;
+    }
+
+    .nb-about .why-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 23px 0;
+      border-top: 1px solid var(--nb-line);
+    }
+
+    .nb-about .why-item i {
+      width: 21px;
+      margin-top: 3px;
+      color: var(--nb-blue);
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .nb-about .why-item h3 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .nb-about .why-item p {
+      margin-top: 6px;
+      color: var(--nb-muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* Shopping process */
+
+    .nb-about .process-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      margin-top: 36px;
+    }
+
+    .nb-about .process-item {
+      padding-top: 17px;
+      border-top: 1px solid var(--nb-line);
+    }
+
+    .nb-about .process-number {
+      color: var(--nb-blue);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .nb-about .process-item h3 {
+      margin-top: 12px;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .nb-about .process-item p {
+      margin-top: 7px;
+      color: var(--nb-muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    /* Brand note */
+
+    .nb-about .brand-note {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 8px;
+      background: #f5f8fd;
+    }
+
+    .nb-about .brand-note i {
+      margin-top: 3px;
+      color: var(--nb-blue);
+    }
+
+    .nb-about .brand-note p {
+      color: var(--nb-muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* FAQ */
+
+    .nb-about .faq-list {
+      max-width: 820px;
+      margin-top: 30px;
+      border-top: 1px solid var(--nb-line);
+    }
+
+    .nb-about .faq-item {
+      border-bottom: 1px solid var(--nb-line);
+    }
+
+    .nb-about .faq-question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 19px 0;
+      border: 0;
+      background: transparent;
+      color: var(--nb-navy);
+      text-align: left;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nb-about .faq-question i {
+      color: var(--nb-blue);
+      transition: transform .2s ease;
+    }
+
+    .nb-about .faq-item.active .faq-question i {
+      transform: rotate(45deg);
+    }
+
+    .nb-about .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .25s ease;
+    }
+
+    .nb-about .faq-answer > div {
+      overflow: hidden;
+    }
+
+    .nb-about .faq-answer p {
+      padding: 0 30px 18px 0;
+      color: var(--nb-muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .nb-about .faq-item.active .faq-answer {
+      grid-template-rows: 1fr;
+    }
+
+    /* CTA */
+
+    .nb-about .cta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      padding: 32px 35px;
+      border-radius: 10px;
+      background: #f1f5fb;
+    }
+
+    .nb-about .cta h2 {
+      font-size: clamp(23px, 3vw, 31px);
+      font-weight: 600;
+      letter-spacing: -.03em;
+    }
+
+    .nb-about .cta p {
+      margin-top: 7px;
+      color: var(--nb-muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 850px) {
+      .nb-about .hero-grid {
+        gap: 30px;
+      }
+
+      .nb-about .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .nb-about .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nb-about .process-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nb-about .container {
+        width: calc(100% - 32px);
+      }
+
+      .nb-about .section {
+        padding-block: 48px;
+      }
+
+      .nb-about .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-top: 30px;
+      }
+
+      .nb-about .hero h1 {
+        font-size: 42px;
+      }
+
+      .nb-about .hero-image {
+        min-height: 240px;
+      }
+
+      .nb-about .hero-image img {
+        max-height: 210px;
+      }
+
+      .nb-about .purpose-grid {
+        grid-template-columns: 1fr;
+        gap: 27px;
+      }
+
+      .nb-about .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nb-about .process-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .nb-about .cta {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 26px 22px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .nb-about .process-list {
+        grid-template-columns: 1fr;
+      }
+
+      .nb-about .hero-links {
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body data-page="about">
+
+  <div id="site-header"></div>
+
+  <main id="main" class="nb-about">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+
+        <div class="hero-grid">
+
+          <div>
+            <span class="eyebrow">About Northbit</span>
+
+            <h1>
+              A better way to
+              <span>choose your laptop.</span>
+            </h1>
+
+            <p class="body-copy hero-text">
+              We bring laptop options together in one place, making
+              it easier to explore different models, compare
+              specifications and find a device that suits your needs.
+            </p>
+
+            <div class="hero-links">
+              <a data-href="shop.html" class="primary-link">
+                Explore laptops
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+
+              <a href="#our-story" class="text-link">
+                Learn about us
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-image">
+            <img
+              src="../assets/images/banners/about banner.png"
+              alt="Laptop illustration"
+            >
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- WHO WE ARE -->
+    <section class="section intro" id="our-story">
+      <div class="container intro-grid">
+
+        <div>
+          <span class="eyebrow">Who we are</span>
+
+          <h2 class="heading mt-4">
+            Focused on one thing.
+            Laptops.
+          </h2>
+        </div>
+
+        <div class="intro-content">
+          <p class="body-copy">
+            Northbit is a laptop-focused shopping destination
+            designed around a simple idea: make it easier to
+            discover and compare laptops from different manufacturers.
+          </p>
+
+          <p class="body-copy">
+            From everyday computing to professional work, studies
+            and creative tasks, choosing a laptop starts with
+            understanding what each device offers.
+          </p>
+
+          <p class="body-copy">
+            We keep the experience focused on product information,
+            useful specifications and available options so you can
+            make your decision with greater clarity.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- MISSION / VISION -->
+    <section class="section">
+      <div class="container">
+
+        <span class="eyebrow">Our purpose</span>
+
+        <h2 class="heading mt-4">
+          What we believe in.
+        </h2>
+
+        <div class="purpose-grid">
+
+          <article class="purpose-item">
+            <i class="fa-solid fa-bullseye"></i>
+
+            <h3>Our mission</h3>
+
+            <p class="body-copy">
+              Make choosing a laptop clear, honest and unhurried
+              by bringing useful product information and options
+              together in one place.
+            </p>
+          </article>
+
+          <article class="purpose-item">
+            <i class="fa-solid fa-eye"></i>
+
+            <h3>Our vision</h3>
+
+            <p class="body-copy">
+              To be a place people think of when it is time to
+              explore laptop options and make a more informed choice.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- WHY NORTHBIT -->
+    <section class="section why-section">
+      <div class="container">
+
+        <span class="eyebrow">The Northbit approach</span>
+
+        <h2 class="heading mt-4">
+          A more straightforward experience.
+        </h2>
+
+        <p class="body-copy max-w-2xl mt-3">
+          A focused shopping experience that keeps the attention
+          on the products and the details that matter.
+        </p>
+
+        <div class="why-grid">
+
+          <article class="why-item">
+            <i class="fa-solid fa-laptop"></i>
+            <div>
+              <h3>Laptops only</h3>
+              <p>A dedicated place to explore laptop options.</p>
+            </div>
+          </article>
+
+          <article class="why-item">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <div>
+              <h3>Product comparison</h3>
+              <p>Review specifications and differences between models.</p>
+            </div>
+          </article>
+
+          <article class="why-item">
+            <i class="fa-solid fa-sliders"></i>
+            <div>
+              <h3>Useful filters</h3>
+              <p>Narrow down options around your preferences.</p>
+            </div>
+          </article>
+
+          <article class="why-item">
+            <i class="fa-solid fa-list-check"></i>
+            <div>
+              <h3>Product information</h3>
+              <p>Explore available features and technical details.</p>
+            </div>
+          </article>
+
+          <article class="why-item">
+            <i class="fa-regular fa-heart"></i>
+            <div>
+              <h3>Saved favourites</h3>
+              <p>Keep track of products you want to revisit.</p>
+            </div>
+          </article>
+
+          <article class="why-item">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <div>
+              <h3>Simple shopping</h3>
+              <p>Move through your product selection with ease.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SHOPPING PROCESS -->
+    <section class="section">
+      <div class="container">
+
+        <span class="eyebrow">How it works</span>
+
+        <h2 class="heading mt-4">
+          Finding your laptop, made simple.
+        </h2>
+
+        <div class="process-list">
+
+          <article class="process-item">
+            <span class="process-number">01 / EXPLORE</span>
+            <h3>Browse laptops</h3>
+            <p class="body-copy">
+              Discover available models and configurations.
+            </p>
+          </article>
+
+          <article class="process-item">
+            <span class="process-number">02 / COMPARE</span>
+            <h3>Review details</h3>
+            <p class="body-copy">
+              Understand specifications, features and pricing.
+            </p>
+          </article>
+
+          <article class="process-item">
+            <span class="process-number">03 / SHORTLIST</span>
+            <h3>Save your choices</h3>
+            <p class="body-copy">
+              Keep your preferred products together.
+            </p>
+          </article>
+
+          <article class="process-item">
+            <span class="process-number">04 / CHOOSE</span>
+            <h3>Make your decision</h3>
+            <p class="body-copy">
+              Review your selection and continue shopping.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- BRANDS -->
+    <section class="section" style="border-top:1px solid var(--nb-line);">
+      <div class="container">
+
+        <span class="eyebrow">Product brands</span>
+
+        <h2 class="heading mt-4">
+          Explore different possibilities.
+        </h2>
+
+        <p class="body-copy max-w-2xl mt-3">
+          Different manufacturers offer different laptop ranges,
+          configurations and features. Explore available products
+          to find the options that match your requirements.
+        </p>
+
+        <div class="brand-note">
+          <i class="fa-solid fa-circle-info"></i>
+
+          <p>
+            Brand names and logos identify their respective
+            manufacturers and products. Their appearance on Northbit
+            does not by itself imply an authorised partnership.
+            Please refer to individual product listings and applicable
+            manufacturer information for warranty details.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- FAQ -->
+    <section class="section why-section">
+      <div class="container">
+
+        <span class="eyebrow">FAQs</span>
+
+        <h2 class="heading mt-4">
+          Frequently asked questions.
+        </h2>
+
+        <div class="faq-list">
+
+          <div class="faq-item active">
+            <button class="faq-question" aria-expanded="true">
+              What is Northbit?
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="faq-answer">
+              <div>
+                <p>
+                  Northbit is a laptop-focused shopping destination
+                  where you can explore and compare available laptops.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Can I compare different laptop models?
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="faq-answer">
+              <div>
+                <p>
+                  You can review product specifications and use the
+                  available comparison features to understand the
+                  differences between models.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              How can I check product warranty details?
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="faq-answer">
+              <div>
+                <p>
+                  Warranty information varies by product and
+                  manufacturer. Refer to the relevant product listing
+                  and manufacturer information for applicable details.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              How do I find a suitable laptop?
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="faq-answer">
+              <div>
+                <p>
+                  Consider your intended usage, preferred
+                  specifications and budget. You can then browse
+                  and compare available models.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+
+        <div class="cta">
+          <div>
+            <h2>Looking for your next laptop?</h2>
+            <p>
+              Explore available models and find an option
+              that fits your needs.
+            </p>
+          </div>
+
+          <a data-href="shop.html" class="primary-link">
+            Browse laptops
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
   </main>
+
   <div id="site-footer"></div>
+
+
+  <!-- FAQ INTERACTION -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const faqItems = document.querySelectorAll(
+        ".nb-about .faq-item"
+      );
+
+      faqItems.forEach((item) => {
+        const button = item.querySelector(".faq-question");
+
+        button.addEventListener("click", () => {
+          const isOpen = item.classList.contains("active");
+
+          faqItems.forEach((faq) => {
+            faq.classList.remove("active");
+            faq.querySelector(".faq-question")
+              .setAttribute("aria-expanded", "false");
+          });
+
+          if (!isOpen) {
+            item.classList.add("active");
+            button.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+    });
+  </script>
+
 </body>
 </html>
+```

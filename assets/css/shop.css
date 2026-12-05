@@ -1213,9 +1213,7 @@ body.has-compare #toasts {
     padding: 0 10px;
     white-space: nowrap;
   }
-  .sx-perks {
-    display: none;
-  }
+
 }
 @media (max-width: 339px) {
   .sx-grid {
