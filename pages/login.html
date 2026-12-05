@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Northbit</title>
+  <meta name="description" content="Sign in to your Northbit account.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101C3A'/%3E%3Cpath d='M8 10h16v10H8zM5 22h22v2H5z' fill='%2375A9F5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/data.js" defer></script>
+  <script src="../assets/js/layout.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</head>
+<body data-page="login">
+  <div id="site-header"></div>
+  <main id="main">
+<div class="wrap pt-8"><div class="grid lg:grid-cols-2 rounded-[28px] overflow-hidden bg-white border border-line">
+  <div class="stage !rounded-none p-8 sm:p-12 hidden lg:flex flex-col justify-center"><p class="display text-4xl font-bold">Welcome back</p><p class="text-slate-300 mt-3">Your wishlist and orders are a sign-in away.</p><img class="mt-8" src="../assets/images/banners/hero-business.svg" alt="Laptop image placeholder"></div>
+  <div class="p-6 sm:p-12 min-w-0">
+<h1 class="text-3xl font-bold">Sign in</h1><p class="note mt-4">Demo sign-in. Use made-up details; passwords are not saved or sent.</p>
+<p id="signedIn" class="panel !p-4 mt-4" hidden>Signed in as <b id="who"></b>. <button id="signOut" class="link">Sign out</button></p>
+<form id="loginForm" class="space-y-4 mt-5" novalidate>
+  <label class="field ">Email or mobile number<input class="input" name="identity" type="text" required data-type="login" autocomplete="username"></label>
+  <label class="field">Password<span class="relative block"><input class="input pr-12" name="password" type="password" required autocomplete="current-password" minlength="8"><button type="button" class="eye" data-eye aria-label="Show password"><i class="fa-regular fa-eye"></i></button></span></label>
+  <div class="flex flex-wrap justify-between gap-2"><label class="check"><input type="checkbox" name="remember">Remember me</label><button type="button" id="forgotOpen" class="link text-sm">Forgot password?</button></div>
+  <button class="btn btn-primary w-full">Sign in</button></form>
+<p class="text-sm text-muted mt-5">New here? <a class="link" href="signup.html">Create an account</a></p></div></div></div>
+<dialog id="forgot" aria-labelledby="fh"><h2 id="fh" class="text-2xl font-bold">Reset password</h2><p class="text-muted mt-2 mb-4">Enter your account email and we will send a reset link.</p>
+<form id="forgotForm" novalidate><label class="field">Email<input class="input" type="email" required></label><div class="flex gap-2 mt-5"><button class="btn btn-primary flex-1">Send reset link</button><button type="button" id="forgotClose" class="btn btn-ghost">Cancel</button></div></form></dialog>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

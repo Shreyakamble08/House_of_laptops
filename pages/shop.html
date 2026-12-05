@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All laptops | Northbit</title>
+  <meta name="description" content="Filter and compare laptops by brand, processor, RAM, graphics and price.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101C3A'/%3E%3Cpath d='M8 10h16v10H8zM5 22h22v2H5z' fill='%2375A9F5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/data.js" defer></script>
+  <script src="../assets/js/layout.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
+</head>
+<body data-page="shop">
+  <div id="site-header"></div>
+  <main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a data-href="index.html">Home</a><span aria-hidden="true">/</span><span id="crumb" aria-current="page">All laptops</span></nav>
+  <div id="banner" class="stage grid sm:grid-cols-2 items-center gap-2 p-6 sm:p-10 mt-4" hidden>
+    <div><p id="bannerTitle" class="display text-3xl sm:text-4xl font-bold"></p><p id="bannerText" class="text-slate-300 mt-3 max-w-md"></p></div>
+    <img id="bannerImg" class="w-full max-w-sm mx-auto" src="../assets/images/banners/everyday.svg" alt="Category banner placeholder"></div>
+  <div id="plainHead"><h1 id="title" class="page-title">All laptops</h1></div>
+  <div class="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-6 mt-6 items-start">
+    <aside id="filterPanel" class="filter-panel" aria-label="Filters">
+      <div class="flex justify-between items-center py-3"><h2 class="text-lg font-bold">Filters</h2><div class="flex gap-4"><button class="link" data-clear>Clear all</button><button class="lg:hidden w-11 h-11" data-close aria-label="Close filters"><i class="fa-solid fa-xmark"></i></button></div></div>
+      <form id="filters"></form>
+      <div class="lg:hidden fixed bottom-0 inset-x-0 p-4 bg-white border-t border-line"><button id="applyCount" class="btn btn-primary w-full" data-close>Show results</button></div>
+    </aside>
+    <section class="min-w-0" aria-label="Results">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <p id="count" class="font-semibold" role="status"></p>
+        <div class="flex gap-2 items-center"><button id="openFilters" class="btn btn-ghost lg:!hidden"><i class="fa-solid fa-sliders"></i> Filters</button>
+          <label class="text-sm text-muted flex items-center gap-2"><span class="sr-only sm:not-sr-only">Sort by</span><select id="sort" class="input !mt-0 !w-auto !text-sm"><option value="popular">Popularity</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Rating</option></select></label></div></div>
+      <div id="results" class="grid-products compact"></div>
+      <div id="none" class="panel empty" hidden><i class="fa-solid fa-magnifying-glass"></i><h2 class="text-2xl font-bold mt-4">No laptops match</h2><p class="text-muted mt-2 mb-6">Remove a filter or raise the maximum price.</p><button class="btn btn-primary" data-clear>Clear filters</button></div>
+      <div class="text-center mt-8"><button id="more" class="btn btn-ghost">Load more</button></div>
+    </section>
+  </div>
+</div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
