@@ -1,21 +1,24 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-root="../">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <title>About Northbit</title>
-  <meta name="description" content="Learn about Northbit, a laptop-focused shopping destination.">
+  <meta name="description" content="Learn about Northbit, a laptop-focused shopping destination." />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101C3A'/%3E%3Cpath d='M8 10h16v10H8zM5 22h22v2H5z' fill='%2375A9F5'/%3E%3C/svg%3E">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101C3A'/%3E%3Cpath d='M8 10h16v10H8zM5 22h22v2H5z' fill='%2375A9F5'/%3E%3C/svg%3E" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/styles.css" />
 
   <script src="../assets/js/data.js" defer></script>
   <script src="../assets/js/layout.js" defer></script>
@@ -25,7 +28,6 @@
     /* =====================================
        NORTHBIT - MINIMAL ABOUT PAGE
     ===================================== */
-
     .nb-about {
       --nb-navy: #101c3a;
       --nb-blue: #3478d4;
@@ -42,7 +44,7 @@
     }
 
     .nb-about .section {
-      padding-block: 68px;
+      padding-block: 48px;
     }
 
     .nb-about h1,
@@ -56,7 +58,7 @@
       color: var(--nb-blue);
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: .12em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
@@ -64,7 +66,7 @@
       font-size: clamp(27px, 3.5vw, 39px);
       line-height: 1.2;
       font-weight: 600;
-      letter-spacing: -.035em;
+      letter-spacing: -0.035em;
     }
 
     .nb-about .body-copy {
@@ -74,7 +76,6 @@
     }
 
     /* Breadcrumb */
-
     .nb-about .breadcrumb {
       display: flex;
       align-items: center;
@@ -90,44 +91,48 @@
     }
 
     /* Hero */
-
     .nb-about .hero {
-      padding-top: 18px;
-      padding-bottom: 55px;
+      padding: 38px 0 48px;
+      overflow: hidden;
     }
 
     .nb-about .hero-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 0.95fr;
       align-items: center;
-      gap: 55px;
-      margin-top: 43px;
+      gap: clamp(30px, 5vw, 64px);
+    }
+
+    .nb-about .hero-content {
+      max-width: 570px;
     }
 
     .nb-about .hero h1 {
-      max-width: 540px;
-      margin-top: 14px;
-      font-size: clamp(38px, 5vw, 57px);
+      font-size: clamp(2.5rem, 4.2vw, 3.8rem);
       line-height: 1.08;
-      font-weight: 600;
-      letter-spacing: -.055em;
+      letter-spacing: -2px;
+      margin: 16px 0;
+      color: var(--navy);
     }
 
     .nb-about .hero h1 span {
-      color: var(--nb-blue);
+      display: block;
+      color: var(--blue);
     }
 
     .nb-about .hero-text {
       max-width: 490px;
-      margin-top: 20px;
+      line-height: 1.8;
+      color: var(--muted);
+      font-size: 1rem;
     }
 
     .nb-about .hero-links {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 23px;
-      margin-top: 25px;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 26px;
     }
 
     .nb-about .primary-link {
@@ -141,7 +146,7 @@
       text-decoration: none;
       font-size: 13px;
       font-weight: 700;
-      transition: .2s ease;
+      transition: 0.2s ease;
     }
 
     .nb-about .primary-link:hover {
@@ -160,92 +165,305 @@
     }
 
     .nb-about .hero-image {
-  min-height: 460px;          /* was 330px */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 28px;
-  border-radius: 12px;
-  background: #f2f6fc;
-}
+      position: relative;
+      min-height: 330px;
+      height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: hidden;
+      isolation: isolate;
+      border: 1px solid #e1e9f5;
+      border-radius: 16px;
+      background-color: #f1f5fc;
+      background-image:
+        radial-gradient(circle at 20% 25%,
+          rgba(117, 169, 245, 0.2) 0,
+          transparent 32%),
+        radial-gradient(circle at 85% 75%,
+          rgba(52, 120, 212, 0.12) 0,
+          transparent 35%),
+        linear-gradient(rgba(52, 120, 212, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(52, 120, 212, 0.045) 1px, transparent 1px);
 
-.nb-about .hero-image img {
-  display: block;
-  width: 100%;
-  max-width: 520px;           /* was 440px — gives the taller image room */
-  max-height: 420px;          /* was 290px */
-  object-fit: contain;
-}
-    /* Intro */
+      background-size:
+        auto,
+        auto,
+        28px 28px,
+        28px 28px;
+    }
 
+    /* Soft glow behind laptop */
+    .nb-about .image-glow {
+      position: absolute;
+      z-index: -1;
+      width: 65%;
+      height: 65%;
+      border-radius: 50%;
+      background: rgba(117, 169, 245, 0.22);
+      filter: blur(45px);
+    }
+
+    .nb-about .hero-image img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 115%;
+      max-width: 560px;
+      max-height: 340px;
+      height: auto;
+      object-fit: contain;
+      transform: scale(1.12);
+      transition: transform 0.35s ease;
+    }
+
+    .nb-about .hero-image:hover img {
+      transform: translateY(-5px);
+    }
+
+    /* Small image caption */
+    .nb-about .image-caption {
+      position: absolute;
+      bottom: 16px;
+      left: 18px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+
+    .nb-about .image-caption i {
+      color: var(--blue);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nb-about .hero-grid {
+        grid-template-columns: 1fr 0.9fr;
+        gap: 26px;
+      }
+
+      .nb-about .hero-image {
+        height: 280px;
+        min-height: 280px;
+      }
+
+      .nb-about .hero-image img {
+        max-height: 240px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nb-about .hero {
+        padding: 28px 0 38px;
+      }
+
+      .nb-about .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .nb-about .hero-content {
+        max-width: 100%;
+      }
+
+      .nb-about .hero h1 {
+        font-size: clamp(2.3rem, 9vw, 3rem);
+        letter-spacing: -1.5px;
+      }
+
+      .nb-about .hero-image {
+        height: 260px;
+        min-height: 260px;
+      }
+
+      .nb-about .hero-image img {
+        max-height: 225px;
+      }
+    }
+
+    /* WHO WE ARE */
     .nb-about .intro {
-      border-top: 1px solid var(--nb-line);
-      border-bottom: 1px solid var(--nb-line);
-      background: #fff;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin-top: -24px;
+      padding: 58px 0 68px;
+      background-color: #f7f9fd;
+
+      background-image:
+        radial-gradient(circle at 8% 20%,
+          rgba(117, 169, 245, 0.13),
+          transparent 28%),
+        radial-gradient(circle at 92% 85%,
+          rgba(52, 120, 212, 0.08),
+          transparent 30%),
+        linear-gradient(rgba(52, 120, 212, 0.025) 1px,
+          transparent 1px),
+        linear-gradient(90deg,
+          rgba(52, 120, 212, 0.025) 1px,
+          transparent 1px);
+
+      background-size:
+        auto,
+        auto,
+        32px 32px,
+        32px 32px;
     }
 
     .nb-about .intro-grid {
       display: grid;
-      grid-template-columns: .75fr 1.25fr;
-      gap: 75px;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(35px, 7vw, 90px);
+      align-items: start;
+    }
+
+    .nb-about .intro .heading {
+      max-width: 430px;
     }
 
     .nb-about .intro-content {
-      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .nb-about .intro-content p + p {
-      margin-top: 14px;
+    .nb-about .intro-content .body-copy {
+      line-height: 1.85;
+      color: var(--muted);
+    }
+
+    /* Mobile */
+    @media (max-width: 700px) {
+      .nb-about .intro {
+        margin-top: -12px;
+        padding: 42px 0 48px;
+      }
+
+      .nb-about .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
     }
 
     /* Mission and vision */
+    .nb-about .purpose-section {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 52px 0 58px;
+      color: #fff;
+      background-color: #101c3a;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(52, 120, 212, .30), transparent 34%),
+        radial-gradient(circle at 90% 85%, rgba(117, 169, 245, .18), transparent 35%),
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+      background-size: auto, auto, 34px 34px, 34px 34px;
+    }
+
+    .nb-about .purpose-section .eyebrow {
+      color: #8ebaff;
+      font-size: .85rem;
+    }
+
+    .nb-about .purpose-section .heading {
+      color: #fff;
+      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      margin: 12px 0 32px;
+    }
 
     .nb-about .purpose-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
-      margin-top: 35px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 55px;
     }
 
     .nb-about .purpose-item {
-      padding-top: 20px;
-      border-top: 2px solid var(--nb-line);
+      padding: 6px 0 6px 24px;
+      border-left: 2px solid rgba(117, 169, 245, .7);
     }
 
-    .nb-about .purpose-item i {
-      color: var(--nb-blue);
-      font-size: 18px;
+    .nb-about .purpose-item>i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      background: rgba(117, 169, 245, .15);
+      color: #8ebaff;
+      font-size: 1.25rem;
     }
 
     .nb-about .purpose-item h3 {
-      margin-top: 16px;
-      font-size: 20px;
-      font-weight: 600;
+      margin-bottom: 12px;
+      color: #fff;
+      font-size: 1.45rem;
+      font-weight: 700;
     }
 
-    .nb-about .purpose-item p {
-      margin-top: 9px;
-      max-width: 450px;
+    .nb-about .purpose-item .body-copy {
+      max-width: 500px;
+      color: #c3cee1;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .nb-about .purpose-section {
+        padding: 40px 0 44px;
+      }
+
+      .nb-about .purpose-section .heading {
+        margin-bottom: 26px;
+      }
+
+      .nb-about .purpose-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .nb-about .purpose-item h3 {
+        font-size: 1.3rem;
+      }
+
+      .nb-about .purpose-item .body-copy {
+        font-size: 1rem;
+      }
     }
 
     /* Why Northbit */
 
     .nb-about .why-section {
       background: #f7f9fc;
+      padding-top: 28px;
+      padding-bottom: 20px;
     }
 
     .nb-about .why-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0 32px;
-      margin-top: 32px;
+      margin-top: 22px;
     }
 
     .nb-about .why-item {
       display: flex;
       align-items: flex-start;
       gap: 15px;
-      padding: 23px 0;
+      padding: 16px 0;
       border-top: 1px solid var(--nb-line);
     }
 
@@ -271,142 +489,199 @@
 
     /* Shopping process */
 
+    .nb-about .process-section {
+      padding-top: 28px;
+      padding-bottom: 44px;
+      background: #fff;
+    }
+
+    .nb-about .process-section .heading {
+      margin-top: 10px;
+      margin-bottom: 28px;
+    }
+
     .nb-about .process-list {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 25px;
-      margin-top: 36px;
-    }
-
-    .nb-about .process-item {
-      padding-top: 17px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       border-top: 1px solid var(--nb-line);
-    }
-
-    .nb-about .process-number {
-      color: var(--nb-blue);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .nb-about .process-item h3 {
-      margin-top: 12px;
-      font-size: 17px;
-      font-weight: 600;
-    }
-
-    .nb-about .process-item p {
-      margin-top: 7px;
-      color: var(--nb-muted);
-      font-size: 13px;
-      line-height: 1.75;
-    }
-
-    /* Brand note */
-
-    .nb-about .brand-note {
-      display: flex;
-      gap: 15px;
-      align-items: flex-start;
-      margin-top: 25px;
-      padding: 20px;
-      border-radius: 8px;
-      background: #f5f8fd;
-    }
-
-    .nb-about .brand-note i {
-      margin-top: 3px;
-      color: var(--nb-blue);
-    }
-
-    .nb-about .brand-note p {
-      color: var(--nb-muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    /* FAQ */
-
-    .nb-about .faq-list {
-      max-width: 820px;
-      margin-top: 30px;
-      border-top: 1px solid var(--nb-line);
-    }
-
-    .nb-about .faq-item {
       border-bottom: 1px solid var(--nb-line);
     }
 
-    .nb-about .faq-question {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      padding: 19px 0;
-      border: 0;
-      background: transparent;
-      color: var(--nb-navy);
-      text-align: left;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
+    .nb-about .process-item {
+      padding: 22px 20px 24px;
+      border-right: 1px solid var(--nb-line);
     }
 
-    .nb-about .faq-question i {
+    .nb-about .process-item:first-child {
+      padding-left: 0;
+    }
+
+    .nb-about .process-item:last-child {
+      border-right: 0;
+    }
+
+    .nb-about .process-number {
+      display: inline-block;
+      margin-bottom: 18px;
       color: var(--nb-blue);
-      transition: transform .2s ease;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
     }
 
-    .nb-about .faq-item.active .faq-question i {
-      transform: rotate(45deg);
+    .nb-about .process-item h3 {
+      margin-bottom: 8px;
+      color: var(--nb-navy);
+      font-size: 1.08rem;
+      font-weight: 700;
     }
 
-    .nb-about .faq-answer {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows .25s ease;
-    }
-
-    .nb-about .faq-answer > div {
-      overflow: hidden;
-    }
-
-    .nb-about .faq-answer p {
-      padding: 0 30px 18px 0;
+    .nb-about .process-item .body-copy {
       color: var(--nb-muted);
-      font-size: 13px;
-      line-height: 1.8;
+      font-size: .9rem;
+      line-height: 1.7;
     }
 
-    .nb-about .faq-item.active .faq-answer {
-      grid-template-rows: 1fr;
+    /* Tablet */
+    @media (max-width: 900px) {
+      .nb-about .process-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nb-about .process-item {
+        padding: 20px;
+        border-bottom: 1px solid var(--nb-line);
+      }
+
+      .nb-about .process-item:nth-child(2) {
+        border-right: 0;
+      }
+
+      .nb-about .process-item:nth-child(3),
+      .nb-about .process-item:nth-child(4) {
+        border-bottom: 0;
+      }
     }
+
+    /* Mobile */
+    @media (max-width: 560px) {
+      .nb-about .process-section {
+        padding-top: 30px;
+        padding-bottom: 40px;
+      }
+
+      .nb-about .process-list {
+        grid-template-columns: 1fr;
+      }
+
+      .nb-about .process-item,
+      .nb-about .process-item:first-child {
+        padding: 18px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--nb-line);
+      }
+
+      .nb-about .process-item:last-child {
+        border-bottom: 0;
+      }
+
+      .nb-about .process-number {
+        margin-bottom: 10px;
+      }
+    }
+
 
     /* CTA */
 
+    .nb-about .cta-section {
+      padding: 28px;
+    }
+
     .nb-about .cta {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 25px;
-      padding: 32px 35px;
-      border-radius: 10px;
-      background: #f1f5fb;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 42px 48px;
+      border-radius: 16px;
+      background-color: #101c3a;
+
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(52, 120, 212, .35), transparent 35%),
+        radial-gradient(circle at 90% 80%, rgba(117, 169, 245, .20), transparent 32%),
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+
+      background-size: auto, auto, 32px 32px, 32px 32px;
+    }
+
+    .nb-about .cta-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .nb-about .cta .eyebrow {
+      color: #8ebaff;
+      font-size: .8rem;
     }
 
     .nb-about .cta h2 {
-      font-size: clamp(23px, 3vw, 31px);
-      font-weight: 600;
-      letter-spacing: -.03em;
+      margin: 10px 0;
+      color: #fff;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -.7px;
     }
 
     .nb-about .cta p {
-      margin-top: 7px;
-      color: var(--nb-muted);
-      font-size: 13px;
+      max-width: 480px;
+      color: #c3cee1;
+      font-size: 1rem;
       line-height: 1.7;
     }
+
+    .nb-about .cta .primary-link {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 21px;
+      border-radius: 8px;
+      background: #fff;
+      color: #101c3a;
+      font-size: .92rem;
+      font-weight: 700;
+      transition: .25s ease;
+    }
+
+    .nb-about .cta .primary-link:hover {
+      background: #e8f1ff;
+      transform: translateY(-2px);
+    }
+
+    /* Mobile */
+    @media (max-width: 700px) {
+      .nb-about .cta-section {
+        padding: 28px 0 40px;
+      }
+
+      .nb-about .cta {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 30px 24px;
+        gap: 22px;
+      }
+
+      .nb-about .cta h2 {
+        font-size: 1.75rem;
+      }
+    }
+
 
     /* Responsive */
 
@@ -435,7 +710,7 @@
       }
 
       .nb-about .section {
-        padding-block: 48px;
+        padding-block: 38px;
       }
 
       .nb-about .hero-grid {
@@ -449,11 +724,11 @@
       }
 
       .nb-about .hero-image {
-        min-height: 240px;
+        min-height: 300px;
       }
 
       .nb-about .hero-image img {
-        max-height: 210px;
+        max-height: 370px;
       }
 
       .nb-about .purpose-grid {
@@ -490,7 +765,6 @@
 </head>
 
 <body data-page="about">
-
   <div id="site-header"></div>
 
   <main id="main" class="nb-about">
@@ -498,10 +772,8 @@
     <!-- HERO -->
     <section class="hero">
       <div class="container">
-
         <div class="hero-grid">
-
-          <div>
+          <div class="hero-content">
             <span class="eyebrow">About Northbit</span>
 
             <h1>
@@ -510,9 +782,9 @@
             </h1>
 
             <p class="body-copy hero-text">
-              We bring laptop options together in one place, making
-              it easier to explore different models, compare
-              specifications and find a device that suits your needs.
+              We bring laptop options together in one place, making it easier
+              to explore different models, compare specifications and find a
+              device that suits your needs.
             </p>
 
             <div class="hero-links">
@@ -521,82 +793,69 @@
                 <i class="fa-solid fa-arrow-right"></i>
               </a>
 
-              <a href="#our-story" class="text-link">
-                Learn about us
-              </a>
+              <a href="#our-story" class="text-link"> Learn about us </a>
             </div>
           </div>
 
           <div class="hero-image">
-            <img
-              src="../assets/images/banners/about banner.png"
-              alt="Laptop illustration"
-            >
+            <div class="image-glow"></div>
+            <img src="../assets/images/banners/about banner.png" alt="Laptop illustration" />
+            <span class="image-caption">
+              <i class="fa-solid fa-laptop"></i>
+              Technology made easier
+            </span>
           </div>
-
         </div>
       </div>
     </section>
-
 
     <!-- WHO WE ARE -->
     <section class="section intro" id="our-story">
       <div class="container intro-grid">
-
         <div>
           <span class="eyebrow">Who we are</span>
 
-          <h2 class="heading mt-4">
-            Focused on one thing.
-            Laptops.
-          </h2>
+          <h2 class="heading mt-4">Focused on one thing. Laptops.</h2>
         </div>
 
         <div class="intro-content">
           <p class="body-copy">
-            Northbit is a laptop-focused shopping destination
-            designed around a simple idea: make it easier to
-            discover and compare laptops from different manufacturers.
+            Northbit is a laptop-focused shopping destination designed around
+            a simple idea: make it easier to discover and compare laptops from
+            different manufacturers.
           </p>
 
           <p class="body-copy">
-            From everyday computing to professional work, studies
-            and creative tasks, choosing a laptop starts with
-            understanding what each device offers.
+            From everyday computing to professional work, studies and creative
+            tasks, choosing a laptop starts with understanding what each
+            device offers.
           </p>
 
           <p class="body-copy">
-            We keep the experience focused on product information,
-            useful specifications and available options so you can
-            make your decision with greater clarity.
+            We keep the experience focused on product information, useful
+            specifications and available options so you can make your decision
+            with greater clarity.
           </p>
         </div>
-
       </div>
     </section>
 
-
     <!-- MISSION / VISION -->
-    <section class="section">
+    <section class="section purpose-section">
       <div class="container">
-
         <span class="eyebrow">Our purpose</span>
 
-        <h2 class="heading mt-4">
-          What we believe in.
-        </h2>
+        <h2 class="heading mt-4">What we believe in.</h2>
 
         <div class="purpose-grid">
-
           <article class="purpose-item">
             <i class="fa-solid fa-bullseye"></i>
 
             <h3>Our mission</h3>
 
             <p class="body-copy">
-              Make choosing a laptop clear, honest and unhurried
-              by bringing useful product information and options
-              together in one place.
+              Make choosing a laptop clear, honest and unhurried by bringing
+              useful product information and options together in one place.
             </p>
           </article>
 
@@ -606,33 +865,27 @@
             <h3>Our vision</h3>
 
             <p class="body-copy">
-              To be a place people think of when it is time to
-              explore laptop options and make a more informed choice.
+              To be a place people think of when it is time to explore laptop
+              options and make a more informed choice.
             </p>
           </article>
-
         </div>
       </div>
     </section>
 
-
     <!-- WHY NORTHBIT -->
     <section class="section why-section">
       <div class="container">
-
         <span class="eyebrow">The Northbit approach</span>
 
-        <h2 class="heading mt-4">
-          A more straightforward experience.
-        </h2>
+        <h2 class="heading mt-4">A more straightforward experience.</h2>
 
         <p class="body-copy max-w-2xl mt-3">
-          A focused shopping experience that keeps the attention
-          on the products and the details that matter.
+          A focused shopping experience that keeps the attention on the
+          products and the details that matter.
         </p>
 
         <div class="why-grid">
-
           <article class="why-item">
             <i class="fa-solid fa-laptop"></i>
             <div>
@@ -680,24 +933,18 @@
               <p>Move through your product selection with ease.</p>
             </div>
           </article>
-
         </div>
       </div>
     </section>
 
-
     <!-- SHOPPING PROCESS -->
-    <section class="section">
+    <section class="section process-section">
       <div class="container">
-
         <span class="eyebrow">How it works</span>
 
-        <h2 class="heading mt-4">
-          Finding your laptop, made simple.
-        </h2>
+        <h2 class="heading mt-4">Finding your laptop, made simple.</h2>
 
         <div class="process-list">
-
           <article class="process-item">
             <span class="process-number">01 / EXPLORE</span>
             <h3>Browse laptops</h3>
@@ -717,9 +964,7 @@
           <article class="process-item">
             <span class="process-number">03 / SHORTLIST</span>
             <h3>Save your choices</h3>
-            <p class="body-copy">
-              Keep your preferred products together.
-            </p>
+            <p class="body-copy">Keep your preferred products together.</p>
           </article>
 
           <article class="process-item">
@@ -729,134 +974,20 @@
               Review your selection and continue shopping.
             </p>
           </article>
-
         </div>
       </div>
     </section>
-
-
-    <!-- BRANDS -->
-    <section class="section" style="border-top:1px solid var(--nb-line);">
-      <div class="container">
-
-        <span class="eyebrow">Product brands</span>
-
-        <h2 class="heading mt-4">
-          Explore different possibilities.
-        </h2>
-
-        <p class="body-copy max-w-2xl mt-3">
-          Different manufacturers offer different laptop ranges,
-          configurations and features. Explore available products
-          to find the options that match your requirements.
-        </p>
-
-        <div class="brand-note">
-          <i class="fa-solid fa-circle-info"></i>
-
-          <p>
-            Brand names and logos identify their respective
-            manufacturers and products. Their appearance on Northbit
-            does not by itself imply an authorised partnership.
-            Please refer to individual product listings and applicable
-            manufacturer information for warranty details.
-          </p>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- FAQ -->
-    <section class="section why-section">
-      <div class="container">
-
-        <span class="eyebrow">FAQs</span>
-
-        <h2 class="heading mt-4">
-          Frequently asked questions.
-        </h2>
-
-        <div class="faq-list">
-
-          <div class="faq-item active">
-            <button class="faq-question" aria-expanded="true">
-              What is Northbit?
-              <i class="fa-solid fa-plus"></i>
-            </button>
-            <div class="faq-answer">
-              <div>
-                <p>
-                  Northbit is a laptop-focused shopping destination
-                  where you can explore and compare available laptops.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              Can I compare different laptop models?
-              <i class="fa-solid fa-plus"></i>
-            </button>
-            <div class="faq-answer">
-              <div>
-                <p>
-                  You can review product specifications and use the
-                  available comparison features to understand the
-                  differences between models.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              How can I check product warranty details?
-              <i class="fa-solid fa-plus"></i>
-            </button>
-            <div class="faq-answer">
-              <div>
-                <p>
-                  Warranty information varies by product and
-                  manufacturer. Refer to the relevant product listing
-                  and manufacturer information for applicable details.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              How do I find a suitable laptop?
-              <i class="fa-solid fa-plus"></i>
-            </button>
-            <div class="faq-answer">
-              <div>
-                <p>
-                  Consider your intended usage, preferred
-                  specifications and budget. You can then browse
-                  and compare available models.
-                </p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
 
     <!-- CTA -->
-    <section class="section">
+    <section class="section cta-section">
       <div class="container">
-
         <div class="cta">
-          <div>
+          <div class="cta-content">
+            <span class="eyebrow">Your next upgrade starts here</span>
             <h2>Looking for your next laptop?</h2>
             <p>
-              Explore available models and find an option
-              that fits your needs.
+              Explore available models and find an option that fits your
+              needs.
             </p>
           </div>
 
@@ -865,22 +996,16 @@
             <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
-
       </div>
     </section>
-
   </main>
 
   <div id="site-footer"></div>
 
-
   <!-- FAQ INTERACTION -->
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-
-      const faqItems = document.querySelectorAll(
-        ".nb-about .faq-item"
-      );
+      const faqItems = document.querySelectorAll(".nb-about .faq-item");
 
       faqItems.forEach((item) => {
         const button = item.querySelector(".faq-question");
@@ -890,7 +1015,8 @@
 
           faqItems.forEach((faq) => {
             faq.classList.remove("active");
-            faq.querySelector(".faq-question")
+            faq
+              .querySelector(".faq-question")
               .setAttribute("aria-expanded", "false");
           });
 
@@ -900,10 +1026,8 @@
           }
         });
       });
-
     });
   </script>
-
 </body>
+
 </html>
-```

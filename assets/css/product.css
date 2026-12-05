@@ -54,7 +54,7 @@
 .pd-tabs a{flex:none;padding:12px 13px;font-size:.87rem;font-weight:700;color:var(--muted);border-bottom:2px solid transparent}
 .pd-tabs a:hover,.pd-tabs a:focus-visible{color:var(--blue);border-color:var(--blue)}
 .pd-section{margin-top:32px;scroll-margin-top:calc(var(--sx-top,130px) + 40px)}
-.pd .pd-section h2{font-size:1.35rem;font-weight:600;margin-bottom:12px}
+.pd .pd-section h2{font-size:1.35rem;font-weight:700;margin-bottom:12px}
 
 /* Overview: text + usage list */
 .pd-overview{display:grid;gap:18px}
